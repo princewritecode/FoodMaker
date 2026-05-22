@@ -51,7 +51,7 @@ export default function Header()
                 <nav className="flex items-center space-x-8">
                     {/* Nav Links */}
                     <ul className="hidden md:flex items-center space-x-8 font-medium text-sm text-slate-600">
-                        {['About', 'Team', 'Contact'].map((item) => (
+                        {['About', 'Team'].map((item) => (
                             <li key={item}>
                                 <Link to={"/" + item.toLocaleLowerCase()}
                                     href={`#${item.toLowerCase()}`}

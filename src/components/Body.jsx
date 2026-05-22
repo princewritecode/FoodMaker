@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
-
+import { Link } from "react-router";
 const Body = () =>
 {
     const [recipes, setRecipes] = useState([]);
-
     useEffect(() =>
     {
         const getData = async () =>
@@ -15,7 +14,6 @@ const Body = () =>
         };
         getData();
     }, []);
-
     if (recipes.length === 0)
     {
         return (
@@ -27,7 +25,6 @@ const Body = () =>
             </div>
         );
     }
-
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 bg-slate-50 min-h-screen">
             {/* Header Section */}
@@ -39,7 +36,7 @@ const Body = () =>
             {/* Grid Container */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
                 {recipes.map((recipe) => (
-                    <div
+                    <Link to={`/recipeinfo/${recipe.id}`}>  <div
                         key={recipe.id}
                         className="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group cursor-pointer"
                     >
@@ -105,7 +102,7 @@ const Body = () =>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </div></Link>
                 ))}
             </div>
         </div>
